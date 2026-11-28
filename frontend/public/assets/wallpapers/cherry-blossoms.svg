@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>
+    <radialGradient id="cherryBg" cx="70%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#1A1516" />
+      <stop offset="100%" stop-color="#0B090A" />
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#cherryBg)" />
+  <!-- Branches -->
+  <path d="M850 120 Q 600 200, 480 320 T 250 460" stroke="#2B2123" stroke-width="6" fill="none" stroke-linecap="round" />
+  <path d="M600 200 Q 520 140, 400 160" stroke="#2B2123" stroke-width="4" fill="none" stroke-linecap="round" />
+  <path d="M480 320 Q 420 380, 360 370" stroke="#2B2123" stroke-width="3" fill="none" stroke-linecap="round" />
+  <!-- Flowers -->
+  <g fill="#DCA3AD" opacity="0.85">
+    <circle cx="400" cy="160" r="12" />
+    <circle cx="410" cy="150" r="10" />
+    <circle cx="390" cy="150" r="10" />
+    <circle cx="395" cy="172" r="10" />
+    <circle cx="412" cy="170" r="10" />
+    <circle cx="403" cy="160" r="4" fill="#E8DEC8" />
+
+    <circle cx="480" cy="320" r="14" />
+    <circle cx="492" cy="308" r="11" />
+    <circle cx="470" cy="310" r="11" />
+    <circle cx="474" cy="334" r="11" />
+    <circle cx="494" cy="332" r="11" />
+    <circle cx="484" cy="320" r="4" fill="#E8DEC8" />
+
+    <circle cx="580" cy="210" r="11" />
+    <circle cx="360" cy="370" r="10" />
+    <circle cx="250" cy="460" r="12" />
+  </g>
+</svg>

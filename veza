@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# VEZA — Primary Unified CLI & Setup Entry Point
+# "A quieter place to talk."
+#
+# Primary Commands:
+#   ./veza setup          - Interactive setup wizard (Google Drive, DB, environment)
+#   ./veza setup --check  - Read-only audit of configuration & connectivity
+#   ./veza setup --repair - Diagnose issues and interactively apply fixes
+#   ./veza start          - Start full-stack VEZA services
+#   ./veza stop           - Stop all running services
+#   ./veza status         - Check real-time service health
+#   ./veza doctor         - Deep system diagnostics
+#   ./veza logs           - View runtime logs
+# ==============================================================================
+set -euo pipefail
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BACKEND_DIR="${REPO_ROOT}/backend"
+
+# Ensure local Go / Node binaries are in PATH if installed in user directory
+if [ -d "${HOME}/.local/go/bin" ]; then
+  export PATH="${HOME}/.local/go/bin:${PATH}"
+fi
+if [ -d "${HOME}/.local/bin" ]; then
+  export PATH="${HOME}/.local/bin:${PATH}"
+fi
+
+# Ensure GOCACHE is valid
+export GOCACHE="${GOCACHE:-/tmp/gocache}"
+mkdir -p "${GOCACHE}"
+
+# ─── Command Router ───────────────────────────────────────────────────────────
+SUBCOMMAND="${1:-}"
+
+if [ "${SUBCOMMAND}" = "setup" ]; then
+  shift || true
+
+  # Ensure Go toolchain is available
+  if ! command -v go >/dev/null 2>&1; then
+    echo -e "\033[38;2;255;69;58mError:\033[0m Go is not installed or not in PATH."
+    echo -e "Please install Go 1.26+ (https://go.dev/dl/) and run './veza setup' again."
+    exit 1
+  fi
+
+  # Build veza-setup binary if needed or outdated
+  SETUP_BIN="${BACKEND_DIR}/bin/veza-setup"
+  if [ ! -f "${SETUP_BIN}" ] || [ "${BACKEND_DIR}/cmd/veza_setup/main.go" -nt "${SETUP_BIN}" ]; then
+    mkdir -p "${BACKEND_DIR}/bin"
+    (cd "${BACKEND_DIR}" && go build -o bin/veza-setup ./cmd/veza_setup)
+  fi
+
+  # Execute Go setup wizard passing all remaining arguments
+  exec "${SETUP_BIN}" "$@"
+
+elif [ "${SUBCOMMAND}" = "start" ] || [ "${SUBCOMMAND}" = "stop" ] || \
+     [ "${SUBCOMMAND}" = "restart" ] || [ "${SUBCOMMAND}" = "status" ] || \
+     [ "${SUBCOMMAND}" = "doctor" ] || [ "${SUBCOMMAND}" = "logs" ]; then
+  exec "${REPO_ROOT}/veza.sh" "$@"
+
+elif [ "${SUBCOMMAND}" = "help" ] || [ "${SUBCOMMAND}" = "--help" ] || [ "${SUBCOMMAND}" = "-h" ]; then
+  echo -e "\n\033[1m\033[38;2;200;184;154m✦ VEZA\033[0m \033[38;2;242;239;232m— A quieter place to talk.\033[0m\n"
+  echo "Usage: ./veza <command> [options]"
+  echo ""
+  echo "Commands:"
+  echo "  setup           Interactive setup wizard (Google Drive, DB, environment)"
+  echo "  setup --check   Read-only audit: verify Google Drive, database, and configuration"
+  echo "  setup --repair  Diagnose issues and interactively apply fixes"
+  echo "  start           Start both backend and frontend services"
+  echo "  stop            Stop all running VEZA services cleanly"
+  echo "  restart         Restart all VEZA services"
+  echo "  status          Check health and status of backend, frontend, and DB"
+  echo "  doctor          Diagnose environment, dependencies, and configuration"
+  echo "  logs            View and stream service logs"
+  echo "  help            Show this help reference"
+  echo ""
+  echo "Examples:"
+  echo "  ./veza setup"
+  echo "  ./veza setup --check"
+  echo "  ./veza start"
+  echo ""
+  exit 0
+
+else
+  # Default when no argument provided: if unconfigured, run setup; else show status or help
+  if [ -f "${BACKEND_DIR}/.env" ] && grep -q "GDRIVE_REFRESH_TOKEN=..*" "${BACKEND_DIR}/.env" 2>/dev/null; then
+    exec "${REPO_ROOT}/veza.sh" status
+  else
+    exec "${REPO_ROOT}/veza" setup
+  fi
+fi

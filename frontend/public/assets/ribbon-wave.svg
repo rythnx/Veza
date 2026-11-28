@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" fill="none">
+  <defs>
+    <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C8B89A" stop-opacity="0.0" />
+      <stop offset="25%" stop-color="#C8B89A" stop-opacity="0.15" />
+      <stop offset="50%" stop-color="#E5D2B8" stop-opacity="0.35" />
+      <stop offset="75%" stop-color="#9E8A68" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#C8B89A" stop-opacity="0.0" />
+    </linearGradient>
+    <linearGradient id="waveGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F2EFE8" stop-opacity="0.0" />
+      <stop offset="35%" stop-color="#EAD6B8" stop-opacity="0.25" />
+      <stop offset="65%" stop-color="#C8B89A" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#7A684C" stop-opacity="0.0" />
+    </linearGradient>
+    <linearGradient id="waveGlow" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#C8B89A" stop-opacity="0" />
+      <stop offset="30%" stop-color="#E5D2B8" stop-opacity="0.1" />
+      <stop offset="60%" stop-color="#C8B89A" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#C8B89A" stop-opacity="0" />
+    </linearGradient>
+    <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+  </defs>
+
+  <!-- Ambient background glow -->
+  <path d="M-100 550 Q 300 200, 800 380 T 1700 300 L 1700 600 L -100 600 Z" fill="url(#waveGlow)" filter="url(#softBlur)" />
+
+  <!-- Lower soft ribbon -->
+  <path d="M-50 480 C 350 560, 500 320, 850 400 C 1200 480, 1400 280, 1650 380" stroke="url(#waveGrad1)" stroke-width="48" stroke-linecap="round" fill="none" opacity="0.4" filter="url(#softBlur)" />
+
+  <!-- Main glowing ribbon wave -->
+  <path d="M-50 460 C 300 520, 520 280, 860 370 C 1200 460, 1380 260, 1650 350" stroke="url(#waveGrad2)" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.85" />
+  <path d="M-50 470 C 320 535, 530 295, 870 385 C 1210 475, 1390 275, 1650 365" stroke="url(#waveGrad1)" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.6" />
+</svg>

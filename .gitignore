@@ -1,0 +1,78 @@
+# VEZA — Root .gitignore
+
+# ─── Environment & Secrets ───────────────────────────────────────────────────
+.env
+.env.local
+.env.*
+*.env
+.env.backup*
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+gd-key.json
+*service_account*.json
+*credentials*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ─── Frontend ─────────────────────────────────────────────────────────────────
+frontend/node_modules/
+frontend/dist/
+.vite/
+
+# ─── Backend & Go ─────────────────────────────────────────────────────────────
+backend/bin/
+backend/tmp/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.*
+
+# ─── Local Databases, Dumps & Unapplied Proposals ─────────────────────────────
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.pgdump
+*.bak
+dump.sql
+backup*.sql
+*.proposal
+
+# ─── Node / npm ───────────────────────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+
+# ─── OS & IDE ─────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ─── Testing Artifacts, Traces & Browser Profiles ─────────────────────────────
+qa-screenshots/
+test-results/
+playwright-report/
+playwright-profile*/
+*playwright*profile*/
+trace.zip
+*.trace
+frontend/tests/screenshots/
+frontend/tests/browser_test_results.json
+New UI/
+ERROR_SS(TEMP)/
+
+# ─── Local Runtime, Audit Archives, Logs & Scratch ────────────────────────────
+AUDIT_REMEDIATION/
+.veza_runtime/
+scratch/
+*.log
