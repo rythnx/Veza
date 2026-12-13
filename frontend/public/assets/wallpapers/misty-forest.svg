@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="forestSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#121614" />
+      <stop offset="50%" stop-color="#19201C" />
+      <stop offset="100%" stop-color="#0A0D0B" />
+    </linearGradient>
+    <linearGradient id="mist" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2D3832" stop-opacity="0" />
+      <stop offset="50%" stop-color="#2D3832" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#0A0D0B" stop-opacity="0.8" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#forestSky)" />
+  <!-- Distant pines -->
+  <g fill="#141C18" opacity="0.6">
+    <polygon points="100,600 70,380 130,600" />
+    <polygon points="170,600 140,350 200,600" />
+    <polygon points="260,600 230,390 290,600" />
+    <polygon points="360,600 330,330 390,600" />
+    <polygon points="460,600 430,370 490,600" />
+    <polygon points="560,600 530,340 590,600" />
+    <polygon points="660,600 630,380 690,600" />
+    <polygon points="740,600 710,360 770,600" />
+  </g>
+  <!-- Mist layer -->
+  <rect y="350" width="800" height="250" fill="url(#mist)" />
+  <!-- Foreground pines -->
+  <g fill="#0A0F0D">
+    <polygon points="50,600 10,420 90,600" />
+    <polygon points="220,600 180,400 260,600" />
+    <polygon points="400,600 360,390 440,600" />
+    <polygon points="510,600 470,410 550,600" />
+    <polygon points="690,600 650,420 730,600" />
+  </g>
+</svg>
